@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🔐 Secure Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid #ffffff30;
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      width: 300px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #ffd700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔐 Login Panel</h2>
+    <input type="password" id="passInput" placeholder="Enter password">
+    <button onclick="checkPassword()">Submit</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    let tries = 0;
+    const correctPassword = "7861";
+
+    function checkPassword() {
+      const input = document.getElementById("passInput").value;
+      const msg = document.getElementById("message");
+
+      if (input === correctPassword) {
+        msg.textContent = "✅ Login Successfully";
+        msg.style.color = "lightgreen";
+      } else {
+        tries += 1;
+        if (tries >= 3) {
+          msg.textContent = "❌ No luck! Try next time.";
+          msg.style.color = "red";
+        } else {
+          msg.textContent = `❌ Wrong password. Tries left: ${3 - tries}`;
+          msg.style.color = "orange";
+        }
+      }
+    }
+  </script>
+</body>
+</html>
